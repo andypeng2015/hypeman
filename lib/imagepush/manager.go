@@ -328,6 +328,12 @@ func (m *manager) InProgressDigests() []string {
 	return digests
 }
 
+// LiveCacheManifestDigests implements ocicachegc.RootsProvider so in-flight
+// push digests are treated as live alongside the OCI layout index.
+func (m *manager) LiveCacheManifestDigests() []string {
+	return m.InProgressDigests()
+}
+
 func (m *manager) recoverInterruptedPushes() {
 	pending, err := listPendingPushes(m.paths)
 	if err != nil {
